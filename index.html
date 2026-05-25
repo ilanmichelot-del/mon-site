@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le hub officiel d'Ilan avec TikTok, YouTube, Twitch et le planning des lives Steal a Brainrot.">
+    <meta name="theme-color" content="#e6f7ff">
+    <title>Mes Pages - Ilan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <aside class="sidebar" aria-label="Navigation principale">
+        <a class="brand" href="#accueil" aria-label="Retour a l'accueil">
+            <span class="brand-mark">I</span>
+            <span>
+                <strong>Ilan</strong>
+                <small>Hub officiel</small>
+            </span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#accueil" class="active">Accueil</a>
+            <a href="#actualites">Actualites</a>
+            <a href="#reseaux">Reseaux</a>
+            <a href="#planning">Lives</a>
+            <a href="#parametres">Options</a>
+        </nav>
+
+        <!-- Zone affichée quand NON connecté -->
+        <div class="auth-sidebar-zone" id="zone-non-connecte">
+            <button id="login-trigger-btn" class="primary-btn auth-btn" type="button">Se connecter</button>
+            <button id="register-trigger-btn" class="auth-btn auth-btn-secondary" type="button">S'inscrire</button>
+            <button id="admin-trigger-btn" class="auth-btn auth-btn-admin" type="button">&#9881; Admin</button>
+        </div>
+
+        <!-- Zone affichée quand connecté -->
+        <div class="user-welcome-zone hidden" id="zone-connecte">
+            <div class="welcome-card">
+                <span class="welcome-greeting" id="welcome-greeting"></span>
+                <strong class="welcome-name" id="welcome-name"></strong>
+            </div>
+            <button id="admin-trigger-btn-2" class="auth-btn auth-btn-admin" type="button">&#9881; Admin</button>
+            <button id="logout-btn" class="auth-btn auth-btn-logout" type="button">&#x2192; Déconnexion</button>
+        </div>
+
+        <div class="sidebar-note">
+            <span class="status-dot"></span>
+            Admin abus + trade SAB
+        </div>
+    </aside>
+
+    <!-- MODALE AUTH -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-card" id="auth-modal-card">
+            <button id="modal-close-btn" class="close-btn" type="button" aria-label="Fermer">&times;</button>
+            <div class="modal-tabs">
+                <button id="tab-login" class="tab-btn active" type="button">Connexion</button>
+                <button id="tab-register" class="tab-btn" type="button">Inscription</button>
+            </div>
+            <form id="login-form" class="auth-form form-visible">
+                <div class="form-group">
+                    <label for="login-email">Adresse Mail</label>
+                    <input type="email" id="login-email" required placeholder="exemple@mail.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="primary-btn wide-btn">Se connecter</button>
+            </form>
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="reg-username">Nom d'utilisateur</label>
+                    <input type="text" id="reg-username" required placeholder="Ilan_SAB">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Adresse Mail</label>
+                    <input type="email" id="reg-email" required placeholder="exemple@mail.com">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Mot de passe</label>
+                    <input type="password" id="reg-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="primary-btn wide-btn">Créer un compte</button>
+            </form>
+            <div class="modal-divider"><span>ou</span></div>
+            <button id="google-auth-btn" class="google-btn" type="button">
+                <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/google.svg" alt="Google">
+                Continuer avec Google
+            </button>
+        </div>
+    </div>
+
+    <!-- MODALE ADMIN LOGIN -->
+    <div id="admin-login-modal" class="modal-overlay">
+        <div class="modal-card" id="admin-login-card">
+            <button class="close-btn modal-close-any" data-target="admin-login-modal" type="button">&times;</button>
+            <h2 style="margin:0 0 20px 0; font-size:20px;">Panneau Admin</h2>
+            <div class="form-group">
+                <label for="admin-password-input">Mot de passe admin</label>
+                <input type="password" id="admin-password-input" placeholder="••••••••">
+            </div>
+            <p id="admin-error" style="color:var(--accent);font-size:13px;margin:8px 0 0 0;display:none;">Mot de passe incorrect.</p>
+            <button id="admin-login-submit" class="primary-btn wide-btn" style="margin-top:16px;" type="button">Entrer</button>
+        </div>
+    </div>
+
+    <!-- PANNEAU ADMIN -->
+    <div id="admin-panel-modal" class="modal-overlay">
+        <div class="modal-card admin-panel-card" id="admin-panel-card">
+            <button class="close-btn modal-close-any" data-target="admin-panel-modal" type="button">&times;</button>
+            <h2 style="margin:0 0 4px 0; font-size:20px;">&#9881; Panneau Admin</h2>
+            <p style="color:var(--muted);font-size:13px;margin:0 0 24px 0;">Gere les actualites du site</p>
+
+            <div class="admin-section">
+                <h3>Ajouter une actualite</h3>
+                <div class="form-group">
+                    <label for="admin-news-tag">Tag (ex: Mon jeu Roblox)</label>
+                    <input type="text" id="admin-news-tag" placeholder="Mon jeu Roblox">
+                </div>
+                <div class="form-group">
+                    <label for="admin-news-title">Titre</label>
+                    <input type="text" id="admin-news-title" placeholder="Titre de l'actu">
+                </div>
+                <div class="form-group">
+                    <label for="admin-news-text1">Texte ligne 1</label>
+                    <input type="text" id="admin-news-text1" placeholder="Description courte">
+                </div>
+                <div class="form-group">
+                    <label for="admin-news-text2">Texte ligne 2 (optionnel)</label>
+                    <input type="text" id="admin-news-text2" placeholder="Info supplementaire">
+                </div>
+                <div class="form-group">
+                    <label for="admin-news-link">Lien du bouton (optionnel)</label>
+                    <input type="url" id="admin-news-link" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label for="admin-news-btn-text">Texte du bouton</label>
+                    <input type="text" id="admin-news-btn-text" placeholder="Jouer au jeu">
+                </div>
+                <button id="admin-add-news" class="primary-btn wide-btn" type="button" style="margin-top:8px;">Publier l'actualite</button>
+            </div>
+
+            <div class="admin-section" id="admin-news-list-section">
+                <h3>Actualites publiees</h3>
+                <div id="admin-news-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNIÈRE HAUT DE PAGE -->
+    <div id="top-banner" class="top-banner hidden">
+        <span class="top-banner-star">✳</span>
+        <span id="top-banner-text"></span>
+    </div>
+
+    <main class="site-shell">
+        <section id="accueil" class="hero section reveal">
+            <div class="hero-content">
+                <p class="eyebrow">TikTok . YouTube . Twitch</p>
+                <h1>Mes pages officielles</h1>
+                <p class="hero-text">Retrouve mes reseaux, mes videos et mes lives autour de Steal a Brainrot au meme endroit.</p>
+                <div class="hero-actions">
+                    <a class="primary-btn" href="#reseaux">Voir mes pages</a>
+                    <a class="secondary-btn" href="#planning">Planning live</a>
+                </div>
+            </div>
+            <div class="hero-panel" aria-label="Apercu du prochain live">
+                <span class="panel-label">Prochain live</span>
+                <strong id="next-live-day">Chargement...</strong>
+                <p id="next-live-countdown">Calcul du temps restant...</p>
+                <div class="mini-stats">
+                    <span>4 pages</span>
+                    <span>Admin abus + trade SAB</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="actualites" class="section reveal">
+            <div class="section-heading">
+                <p class="eyebrow">Actualites</p>
+                <h2 id="actualites-titre">Steal a abus</h2>
+            </div>
+            <div id="news-container">
+                <!-- Les actualites sont injectees par JS -->
+            </div>
+        </section>
+
+        <section id="reseaux" class="section reveal">
+            <div class="section-heading">
+                <p class="eyebrow">Mes reseaux</p>
+                <h2>Choisis ta page</h2>
+            </div>
+            <div class="cards">
+                <article class="page-card tiktok">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg" alt="Logo TikTok">
+                    <span>TikTok</span>
+                    <small>@ilan_0913</small>
+                    <div class="card-actions">
+                        <a href="https://www.tiktok.com/@ilan_0913" target="_blank" rel="noopener">Ouvrir</a>
+                        <button type="button" data-copy="@ilan_0913">Copier</button>
+                    </div>
+                </article>
+                <article class="page-card youtube">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/youtube.svg" alt="Logo YouTube">
+                    <span>YouTube</span>
+                    <small>@Ilan-w5u</small>
+                    <div class="card-actions">
+                        <a href="https://www.youtube.com/@Ilan-w5u" target="_blank" rel="noopener">Ouvrir</a>
+                        <button type="button" data-copy="@Ilan-w5u">Copier</button>
+                    </div>
+                </article>
+                <article class="page-card twitch">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/twitch.svg" alt="Logo Twitch">
+                    <span>Twitch</span>
+                    <small>ilan_49680</small>
+                    <div class="card-actions">
+                        <a href="https://www.twitch.tv/ilan_49680" target="_blank" rel="noopener">Ouvrir</a>
+                        <button type="button" data-copy="ilan_49680">Copier</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="planning" class="section reveal">
+            <div class="section-heading">
+                <p class="eyebrow">Planning</p>
+                <h2>Lives de la semaine</h2>
+            </div>
+            <div class="schedule-grid">
+                <article class="schedule-card">
+                    <span>Mardi</span><strong>00h00</strong>
+                    <p>Admin abus sur Steal a Brainrot.</p>
+                </article>
+                <article class="schedule-card trade-card">
+                    <span>Mardi</span><strong>22h30</strong>
+                    <p>Trade sur SAB avant l'admin abus.</p>
+                </article>
+                <article class="schedule-card trade-card">
+                    <span>Mercredi</span><strong>14h - 16h</strong>
+                    <p>Live trade sur SAB.</p>
+                </article>
+                <article class="schedule-card trade-card">
+                    <span>Jeudi</span><strong>18h - 19h</strong>
+                    <p>Live trade sur SAB.</p>
+                </article>
+                <article class="schedule-card trade-card">
+                    <span>Samedi</span><strong>20h - 21h</strong>
+                    <p>Live trade sur SAB.</p>
+                </article>
+                <article class="schedule-card featured">
+                    <span>Samedi</span><strong>21h00</strong>
+                    <p>Admin abus sur Steal a Brainrot.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="parametres" class="section reveal settings-section">
+            <div class="section-heading">
+                <p class="eyebrow">Parametres</p>
+                <h2>Personnalise le site</h2>
+            </div>
+            <div class="settings-grid">
+                <div class="setting-card">
+                    <label for="theme-select">Theme</label>
+                    <select id="theme-select">
+                        <option value="blue">Bleu clair</option>
+                        <option value="mint">Menthe</option>
+                        <option value="night">Nuit</option>
+                    </select>
+                </div>
+                <div class="setting-card">
+                    <label for="animation-toggle">Animations</label>
+                    <button id="animation-toggle" class="toggle-btn" type="button" aria-pressed="true">Activees</button>
+                </div>
+                <div class="setting-card">
+                    <label for="size-select">Affichage</label>
+                    <select id="size-select">
+                        <option value="normal">Normal</option>
+                        <option value="compact">Compact</option>
+                        <option value="large">Grand</option>
+                    </select>
+                </div>
+                <div class="setting-card">
+                    <label for="card-style-select">Style des cartes</label>
+                    <select id="card-style-select">
+                        <option value="glass">Verre</option>
+                        <option value="solid">Solide</option>
+                        <option value="minimal">Minimal</option>
+                    </select>
+                </div>
+                <div class="setting-card">
+                    <label for="progress-toggle">Barre de scroll</label>
+                    <button id="progress-toggle" class="toggle-btn" type="button" aria-pressed="true">Visible</button>
+                </div>
+                <div class="setting-card">
+                    <label for="contrast-toggle">Contraste</label>
+                    <button id="contrast-toggle" class="toggle-btn" type="button" aria-pressed="false">Normal</button>
+                </div>
+                <div class="setting-card setting-card-wide">
+                    <label for="reset-settings">Remise a zero</label>
+                    <button id="reset-settings" class="toggle-btn danger-btn" type="button">Reset les parametres</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
